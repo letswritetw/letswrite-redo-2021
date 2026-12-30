@@ -1,0 +1,73 @@
+// 2021 台灣大事時間軸。每一則都附上來源，查不到可靠來源的事件不放。
+export const events2021 = [
+  {
+    date: '2021-03-17',
+    title: '鮭魚之亂',
+    text: '壽司郎 3 月 17、18 日兩天推出姓名有「鮭魚」可免費用餐的活動，引發改名風潮。',
+    source: '數位時代',
+    url: 'https://www.bnext.com.tw/article/61860/sushiro-salmon-rename-free-march',
+  },
+  {
+    date: '2021-04-02',
+    title: '太魯閣號事故',
+    text: '太魯閣號 408 次在花蓮清水隧道北口撞上滑落的工程車出軌，截至 2021 年底統計 49 人死亡。',
+    source: '報導者',
+    url: 'https://www.twreporter.org/a/taiwan-railway-408-taroko-accident',
+  },
+  {
+    date: '2021-05-13',
+    title: '513 全台分區停電',
+    text: '高雄路竹興達電廠匯流排故障，全台緊急分區輪流停電。',
+    source: '綠色和平',
+    url: 'https://www.greenpeace.org/taiwan/update/24967/513-%E5%85%A8%E8%87%BA%E5%81%9C%E9%9B%BB%E3%80%81-517-%E7%B7%8A%E6%80%A5%E5%88%86%E5%8D%80%E9%99%90%E9%9B%BB%EF%BC%8C%E5%85%A9%E6%AC%A1%E5%81%9C%E9%9B%BB%E5%8E%9F%E5%9B%A0%E6%98%AF%E4%BB%80%E9%BA%BC/',
+  },
+  {
+    date: '2021-05-17',
+    title: '517 緊急分區限電',
+    text: '夜間尖峰負載超乎預期，一週內第二次分區限電，預計影響約 56 萬多戶。',
+    source: '綠色和平',
+    url: 'https://www.greenpeace.org/taiwan/update/24967/513-%E5%85%A8%E8%87%BA%E5%81%9C%E9%9B%BB%E3%80%81-517-%E7%B7%8A%E6%80%A5%E5%88%86%E5%8D%80%E9%99%90%E9%9B%BB%EF%BC%8C%E5%85%A9%E6%AC%A1%E5%81%9C%E9%9B%BB%E5%8E%9F%E5%9B%A0%E6%98%AF%E4%BB%80%E9%BA%BC/',
+  },
+  {
+    date: '2021-05-19',
+    title: '全國三級警戒',
+    text: '指揮中心宣布全國疫情警戒提升至第三級。',
+    source: '衛生福利部',
+    url: 'https://mohw.gov.tw/cp-16-60820-1.html',
+  },
+  {
+    date: '2021-07-27',
+    title: '全國降為二級警戒',
+    text: '全國疫情警戒從這天起降為二級，社區管制措施陸續鬆綁。',
+    source: '衛生福利部',
+    url: 'https://mohw.gov.tw/cp-16-62412-1.html',
+  },
+  {
+    date: '2021-07-27',
+    title: '郭婞淳東奧舉重金牌',
+    text: '郭婞淳在女子 59 公斤級打破奧運紀錄奪金。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/537249',
+  },
+  {
+    date: '2021-07-31',
+    title: '麟洋配東奧羽球金牌',
+    text: '李洋、王齊麟拿下羽球男雙金牌，是台灣奧運史上第一面羽球金牌。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/537923',
+  },
+  {
+    date: '2021-10-14',
+    title: '高雄城中城大火',
+    text: '高雄城中城大樓凌晨發生大火，46 人罹難。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/549565',
+  },
+  {
+    date: '2021-12-18',
+    title: '四大公投',
+    text: '四項全國性公投同日投票，結果全部未通過。',
+    source: '報導者',
+    url: 'https://www.twreporter.org/a/2021-referendum-result',
+  },
+]
