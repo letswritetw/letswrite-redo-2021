@@ -10,10 +10,10 @@ export const events2021 = [
   },
   {
     date: '2021-02-26',
-    title: '中國宣布暫停進口台灣鳳梨',
-    text: '中國海關總署公告 3 月 1 日起暫停進口。前一年台灣鳳梨約 9 成出口產值來自中國。',
-    source: '中央社',
-    url: 'https://www.cna.com.tw/news/acn/202102260134.aspx',
+    title: '台灣燈會首度停辦',
+    text: '原訂這天在新竹市登場的台灣燈會，因部立桃園醫院群聚感染擴大，1 月 19 日宣布停辦，是舉辦 32 年來第一次。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/509570',
   },
   {
     date: '2021-03-17',
