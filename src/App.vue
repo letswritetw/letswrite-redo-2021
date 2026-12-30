@@ -248,8 +248,8 @@ function clearAll() {
     <div class="wrap hero-grid">
       <div class="intro">
         <div class="topbar">
-          <a class="brand" :href="HOME_URL" target="_blank" rel="noopener" aria-label="Let's Write 網站 letswrite.tw">
-            <img src="/letswrite-logo.svg" width="44" height="44" alt="" /><span>letswrite.tw</span>
+          <a class="brand" :href="HOME_URL" target="_blank" rel="noopener" aria-label="Let's Write 網站">
+            <img src="/letswrite-logo.svg" width="44" height="44" alt="" /><span>Let's Write</span>
           </a>
           <div class="tools" role="group" aria-label="分享與顯示設定">
             <a v-for="s in socials" :key="s.icon" class="tool" :href="s.href" target="_blank" rel="noopener" :aria-label="`分享到 ${s.name}`" :title="`分享到 ${s.name}`"><Icon :name="s.icon" /></a>
