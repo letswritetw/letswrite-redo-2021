@@ -1,4 +1,5 @@
 // 2021 台灣大事時間軸。每一則都附上來源，查不到可靠來源的事件不放。
+// solemn：有人罹難的事件，日曆輪播到時用黑色，不用新年的紅色。
 export const events2021 = [
   {
     date: '2021-03-17',
@@ -10,6 +11,7 @@ export const events2021 = [
   {
     date: '2021-04-02',
     title: '太魯閣號事故',
+    solemn: true,
     text: '太魯閣號 408 次在花蓮清水隧道北口撞上滑落的工程車出軌，截至 2021 年底統計 49 人死亡。',
     source: '報導者',
     url: 'https://www.twreporter.org/a/taiwan-railway-408-taroko-accident',
@@ -59,6 +61,7 @@ export const events2021 = [
   {
     date: '2021-10-14',
     title: '高雄城中城大火',
+    solemn: true,
     text: '高雄城中城大樓凌晨發生大火，46 人罹難。',
     source: '公視新聞網',
     url: 'https://news.pts.org.tw/article/549565',

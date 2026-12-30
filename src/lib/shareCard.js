@@ -6,7 +6,7 @@ const H = 1350
 const PAD = { x: 70, w: W - 140, bottom: 1220 }
 const BODY = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif'
 const FONT = `"Archivo", ${BODY}`
-const C = { wall: '#006a4c', bind: '#06291f', paper: '#ffffff', old: '#dce5df', oldInk: '#46544c', ink: '#14211c', green: '#006a4c', red: '#c41e2d', soft: '#55635c', rule: '#cbd8d0', mark: '#ffd84a' }
+const C = { wall: '#f8eeec', bind: '#c0161f', paper: '#ffffff', old: '#ebe4e3', oldInk: '#574849', ink: '#211718', red: '#c0161f', soft: '#625354', rule: '#ddd2d1' }
 const TEAR = [4, 16, 8, 22, 12, 26, 6, 18, 28, 10, 20, 5, 24, 14, 8, 26, 12, 20, 4, 18, 10, 24, 6]
 
 function wrap(ctx, text, maxWidth) {
@@ -38,7 +38,7 @@ function clampLines(ctx, text, maxWidth, max) {
 function day(ymd) {
   const { y, m, d } = parseYmd(ymd)
   const w = weekdayOf(y, m, d)
-  return { m, d, week: `星期${WEEKDAYS[w]}`, color: w === 0 ? C.red : C.green }
+  return { m, d, week: `星期${WEEKDAYS[w]}`, color: w === 0 ? C.red : C.ink }
 }
 
 export function drawShareCard(canvas, { name, items, siteUrl }) {
@@ -60,20 +60,20 @@ export function drawShareCard(canvas, { name, items, siteUrl }) {
   const title = clampLines(ctx, name ? `${name} 的 2027 新機會` : '我的 2027 新機會', PAD.w, 2)
   let y = 130
   for (const l of title) {
-    text(l, PAD.x, y, 76, '#ffffff')
+    text(l, PAD.x, y, 76, C.ink)
     y += 92
   }
-  text('2027 的月曆和 2021 一模一樣，這次換我來。', PAD.x, y - 20, 34, '#ffffff', { weight: 400 })
+  text('2027 的月曆和 2021 一模一樣，這次換我來。', PAD.x, y - 20, 34, C.soft, { weight: 400 })
 
   // 日曆：紙、裝訂條、撕掉的 2021
   const top = y + 26
-  ctx.fillStyle = '#9fb3a8'
+  ctx.fillStyle = '#b9a9a9'
   ctx.fillRect(PAD.x, top, PAD.w, PAD.bottom - top + 14)
   ctx.fillStyle = C.paper
   ctx.fillRect(PAD.x, top, PAD.w, PAD.bottom - top)
   ctx.fillStyle = C.bind
   ctx.fillRect(PAD.x, top, PAD.w, 44)
-  ctx.fillStyle = '#c9d6cf'
+  ctx.fillStyle = '#ffffff'
   for (const f of [0.25, 0.75]) {
     ctx.beginPath()
     ctx.arc(PAD.x + PAD.w * f, top + 22, 9, 0, Math.PI * 2)
@@ -82,7 +82,7 @@ export function drawShareCard(canvas, { name, items, siteUrl }) {
   const stripTop = top + 44
   const stripBottom = stripTop + 110
   ctx.save()
-  ctx.shadowColor = 'rgba(0,20,14,.3)'
+  ctx.shadowColor = 'rgba(40,10,10,.25)'
   ctx.shadowBlur = 10
   ctx.shadowOffsetY = 7
   ctx.fillStyle = C.old
@@ -99,16 +99,16 @@ export function drawShareCard(canvas, { name, items, siteUrl }) {
   if (items.length === 1) drawSingle(ctx, text, items[0], area)
   else drawRows(ctx, text, items, area)
 
-  text(siteUrl, PAD.x, H - 52, 32, '#ffffff', { weight: 400 })
+  text(siteUrl, PAD.x, H - 52, 32, C.soft, { weight: 400 })
 }
 
 // 只有一個新機會：整頁就是那一天
 function drawSingle(ctx, text, item, area) {
   const d = day(item.date2027)
   const cx = W / 2
-  text(`2027 年 ${d.m} 月`, cx, area.top + 70, 48, d.color, { align: 'center' })
-  text(String(d.d), cx, area.top + 420, 420, d.color, { align: 'center' })
-  text(d.week, cx, area.top + 505, 56, d.color, { align: 'center' })
+  text(`2027 年 ${d.m} 月`, cx, area.top + 70, 48, C.red, { align: 'center' })
+  text(String(d.d), cx, area.top + 420, 420, C.red, { align: 'center' })
+  text(d.week, cx, area.top + 505, 56, C.red, { align: 'center' })
   ctx.font = `800 56px ${FONT}`
   const lines = clampLines(ctx, item.plan, PAD.w - 100, 2)
   let y = area.top + (lines.length === 1 ? 640 : 605)

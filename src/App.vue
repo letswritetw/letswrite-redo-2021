@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import Icon from './Icon.vue'
 import { events2021 } from './data/events2021.js'
 import { to2027, formatZh, calendarsMatch, monthGrid, parseYmd, weekdayOf, WEEKDAYS } from './lib/dates.js'
@@ -35,9 +35,61 @@ function dayParts(ymd) {
   return { m, d, week: `星期${WEEKDAYS[w]}`, sunday: w === 0 }
 }
 
-const picked = computed(() => (/^2021-/.test(form.value.date2021) ? dayParts(form.value.date2021) : null))
-const grid = computed(() => (picked.value ? monthGrid(2027, picked.value.m) : []))
-const sameDayEvents = computed(() => events2021.filter((e) => e.date === form.value.date2021))
+// 日曆頁有兩種內容：輪播 2021 大事（events），或跟著表單的日期走（form）
+const SECONDS_PER_PAGE = 6
+const view = ref('events')
+const playing = ref(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+const eventIndex = ref(Math.max(0, events2021.findIndex((e) => e.date === form.value.date2021)))
+const hovering = ref(false)
+const linkFocused = ref(false)
+
+const shownEvents = computed(() =>
+  view.value === 'events' ? [events2021[eventIndex.value]] : events2021.filter((e) => e.date === form.value.date2021),
+)
+const shownDate = computed(() => (view.value === 'events' ? shownEvents.value[0].date : form.value.date2021))
+const picked = computed(() => (/^2021-/.test(shownDate.value) ? dayParts(shownDate.value) : null))
+const solemn = computed(() => shownEvents.value.some((e) => e.solemn))
+// key 一變就撕掉一頁；同一天有兩則大事時，第二則也算新的一頁
+const pageKey = computed(() => {
+  if (!picked.value) return 'blank'
+  const nth = view.value === 'events' ? eventIndex.value - events2021.findIndex((e) => e.date === shownDate.value) : 0
+  return `${shownDate.value}-${nth}`
+})
+// 固定 6 週，換月份時日曆高度不變
+const grid = computed(() => {
+  if (!picked.value) return []
+  const cells = monthGrid(2027, picked.value.m)
+  return [...cells, ...Array(42 - cells.length).fill(null)]
+})
+
+function nextEvent() {
+  eventIndex.value = (eventIndex.value + 1) % events2021.length
+}
+function togglePlay() {
+  playing.value = !playing.value
+  if (!playing.value) return
+  view.value = 'events'
+  nextEvent()
+}
+function followForm() {
+  playing.value = false
+  view.value = 'form'
+  linkFocused.value = false
+}
+
+let waited = 0
+let timer
+onMounted(() => {
+  timer = setInterval(() => {
+    // 滑鼠停在日曆上、正在看來源連結、分頁在背景時都先不翻
+    if (!playing.value || hovering.value || linkFocused.value || document.hidden) return (waited = 0)
+    waited += 0.5
+    if (waited < SECONDS_PER_PAGE) return
+    waited = 0
+    nextEvent()
+  }, 500)
+})
+onUnmounted(() => clearInterval(timer))
 
 // 時間軸依月份分組
 const eventMonths = computed(() => {
@@ -84,6 +136,7 @@ function removeItem(id) {
 function pickEvent(e) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   form.value.date2021 = e.date
+  followForm()
   justAdded.value = ''
   nextTick(() => {
     dateRef.value?.focus({ preventScroll: true })
@@ -163,7 +216,7 @@ function clearAll() {
       </div>
 
       <!-- 日撕日曆：2021 那頁撕掉，底下是 2027 的同一天 -->
-      <div ref="padRef" class="pad" :class="{ sunday: picked?.sunday }">
+      <div ref="padRef" class="pad" :class="{ solemn }">
         <div class="bind" aria-hidden="true"><i></i><i></i></div>
         <div class="torn">
           <p class="old">
@@ -171,29 +224,54 @@ function clearAll() {
             <span v-if="picked">{{ picked.m }} 月 {{ picked.d }} 日　{{ picked.week }}</span>
             <span v-else>選一天</span>
           </p>
+          <button type="button" class="play" :aria-label="playing ? '暫停輪播 2021 大事' : '輪播 2021 大事'" :title="playing ? '暫停輪播' : '輪播 2021 大事'" @click="togglePlay">
+            <Icon :name="playing ? 'pause' : 'play'" />
+          </button>
         </div>
-        <div class="sheet">
-          <div class="today" aria-live="polite">
-            <p class="ym"><b>2027</b><span v-if="picked">{{ picked.m }} 月</span></p>
-            <p v-if="picked" :key="form.date2021" class="num">{{ picked.d }}</p>
-            <p v-else class="num blank">選一天</p>
-            <p v-if="picked" class="week">{{ picked.week }}</p>
-          </div>
-          <div class="month" aria-hidden="true">
-            <template v-if="picked">
-              <span v-for="(w, i) in WEEKDAYS" :key="w" class="wk" :class="{ sun: i === 0 }">{{ w }}</span>
-              <span v-for="(c, i) in grid" :key="i" :class="{ sun: i % 7 === 0, sel: c === picked.d }">{{ c || '' }}</span>
-            </template>
-          </div>
-          <div v-if="sameDayEvents.length" class="same-day">
-            <p v-for="e in sameDayEvents" :key="e.title">
-              2021 的這天：{{ e.title }}（<a :href="e.url" target="_blank" rel="noopener">{{ e.source }}</a>）
-            </p>
-          </div>
+        <div
+          class="stack"
+          :aria-live="playing ? 'off' : 'polite'"
+          @pointerenter="hovering = $event.pointerType === 'mouse'"
+          @pointerleave="hovering = false"
+          @focusin="linkFocused = true"
+          @focusout="linkFocused = false"
+        >
+          <Transition name="tear">
+            <div :key="pageKey" class="sheet" :class="{ solemn }">
+              <div class="today">
+                <p class="ym"><b>2027</b><span v-if="picked">{{ picked.m }} 月</span></p>
+                <p v-if="picked" class="num">{{ picked.d }}</p>
+                <p v-else class="num blank">選一天</p>
+                <p v-if="picked" class="week">{{ picked.week }}</p>
+              </div>
+              <div class="month" aria-hidden="true">
+                <template v-if="picked">
+                  <span v-for="(w, i) in WEEKDAYS" :key="w" class="wk" :class="{ sun: i === 0 }">{{ w }}</span>
+                  <span v-for="(c, i) in grid" :key="i" :class="{ sun: i % 7 === 0, sel: c === picked.d }">{{ c || '' }}</span>
+                </template>
+              </div>
+              <div class="story">
+                <!-- 看不見的占位：以最長的一則撐高，輪播時版面不會跳動 -->
+                <div v-for="e in events2021" :key="e.title" class="sizer" aria-hidden="true">
+                  <p class="story-title">{{ e.title }}</p>
+                  <p>{{ e.text }}</p>
+                  <p>來源：{{ e.source }}</p>
+                </div>
+                <div>
+                  <template v-for="e in shownEvents" :key="e.title">
+                    <p class="story-title"><span class="sr">2021 的這天：</span>{{ e.title }}</p>
+                    <p v-if="shownEvents.length === 1">{{ e.text }}</p>
+                    <p>來源：<a :href="e.url" target="_blank" rel="noopener">{{ e.source }}</a></p>
+                  </template>
+                  <p v-if="picked && !shownEvents.length">時間軸沒有收錄這天的 2021 大事。</p>
+                </div>
+              </div>
+            </div>
+          </Transition>
         </div>
       </div>
 
-      <form ref="formRef" class="write" @submit.prevent="addItem">
+      <form ref="formRef" class="write" @focusin="followForm" @submit.prevent="addItem">
         <h2>寫下一個新機會</h2>
         <label class="f-date">
           2021 的哪一天
@@ -207,7 +285,7 @@ function clearAll() {
           2027 的新機會
           <input type="text" v-model="form.plan" maxlength="40" placeholder="例如：這次真的出發去京都" required />
         </label>
-        <button type="submit" class="btn mark"><Icon name="plus" />加入我的新機會</button>
+        <button type="submit" class="btn"><Icon name="plus" />加入我的新機會</button>
         <p class="added" role="status">
           <template v-if="justAdded"><Icon name="check" />已排進 {{ formatZh(justAdded) }}，<a href="#mine">看我的新機會</a></template>
         </p>
