@@ -42,6 +42,7 @@ const playing = ref(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 const eventIndex = ref(Math.max(0, events2021.findIndex((e) => e.date === form.value.date2021)))
 const hovering = ref(false)
 const linkFocused = ref(false)
+const announce = ref(false) // 手動翻頁才讓螢幕閱讀器唸出內容
 
 const shownEvents = computed(() =>
   view.value === 'events' ? [events2021[eventIndex.value]] : events2021.filter((e) => e.date === form.value.date2021),
@@ -65,6 +66,13 @@ const grid = computed(() => {
 function nextEvent() {
   eventIndex.value = (eventIndex.value + 1) % events2021.length
 }
+// 手動翻頁：不改變播放或暫停的狀態，只重新計時
+function skipToNext() {
+  waited = 0
+  announce.value = true
+  view.value = 'events'
+  nextEvent()
+}
 function togglePlay() {
   playing.value = !playing.value
   if (!playing.value) return
@@ -86,6 +94,7 @@ onMounted(() => {
     waited += 0.5
     if (waited < SECONDS_PER_PAGE) return
     waited = 0
+    announce.value = false
     nextEvent()
   }, 500)
 })
@@ -224,13 +233,18 @@ function clearAll() {
             <span v-if="picked">{{ picked.m }} 月 {{ picked.d }} 日　{{ picked.week }}</span>
             <span v-else>選一天</span>
           </p>
-          <button type="button" class="play" :aria-label="playing ? '暫停輪播 2021 大事' : '輪播 2021 大事'" :title="playing ? '暫停輪播' : '輪播 2021 大事'" @click="togglePlay">
-            <Icon :name="playing ? 'pause' : 'play'" />
-          </button>
+          <div class="controls">
+            <button type="button" class="play" :aria-label="playing ? '暫停輪播 2021 大事' : '輪播 2021 大事'" :title="playing ? '暫停輪播' : '輪播 2021 大事'" @click="togglePlay">
+              <Icon :name="playing ? 'pause' : 'play'" />
+            </button>
+            <button type="button" class="play next" aria-label="下一個 2021 大事" title="下一個" @click="skipToNext">
+              <span>下一個</span><Icon name="next" />
+            </button>
+          </div>
         </div>
         <div
           class="stack"
-          :aria-live="playing ? 'off' : 'polite'"
+          :aria-live="playing && !announce ? 'off' : 'polite'"
           @pointerenter="hovering = $event.pointerType === 'mouse'"
           @pointerleave="hovering = false"
           @focusin="linkFocused = true"

@@ -11,6 +11,7 @@ const paths = {
   trash: 'M5 7h14M9.5 7V4h5v3M7 7l1 13h8l1-13',
   pause: 'M9 6v12M15 6v12',
   play: 'M8 5.5v13l10.5-6.5z',
+  next: 'M9 5l7 7-7 7',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
 }
 </script>

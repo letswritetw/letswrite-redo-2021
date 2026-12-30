@@ -69,10 +69,12 @@ h1 { font-size: clamp(27px, 8.6vw, 38px); }
 .pad.solemn .bind { background: #54474a; }
 .bind i { width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: inset 0 -3px 0 #d9c4c4; }
 .torn { position: relative; z-index: 3; filter: drop-shadow(0 4px 3px rgb(40 10 10 / .25)); }
-.old { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; background: #ebe4e3; color: #574849; padding: 12px 58px 28px 22px; font-size: 16px; clip-path: polygon(0 0, 100% 0, 100.0% calc(100% - 5px), 97.1% calc(100% - 3px), 94.1% calc(100% - 8px), 91.2% calc(100% - 14px), 88.2% calc(100% - 1px), 85.3% calc(100% - 1px), 82.4% calc(100% - 11px), 79.4% calc(100% - 1px), 76.5% calc(100% - 5px), 73.5% calc(100% - 11px), 70.6% calc(100% - 1px), 67.6% calc(100% - 11px), 64.7% calc(100% - 3px), 61.8% calc(100% - 1px), 58.8% calc(100% - 1px), 55.9% calc(100% - 8px), 52.9% calc(100% - 8px), 50.0% calc(100% - 1px), 47.1% calc(100% - 3px), 44.1% calc(100% - 1px), 41.2% calc(100% - 11px), 38.2% calc(100% - 8px), 35.3% calc(100% - 1px), 32.4% calc(100% - 11px), 29.4% calc(100% - 1px), 26.5% calc(100% - 3px), 23.5% calc(100% - 14px), 20.6% calc(100% - 14px), 17.6% calc(100% - 11px), 14.7% calc(100% - 1px), 11.8% calc(100% - 11px), 8.8% calc(100% - 11px), 5.9% calc(100% - 8px), 2.9% calc(100% - 1px), 0.0% calc(100% - 3px)); }
+.old { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; background: #ebe4e3; color: #574849; padding: 12px 100px 28px 22px; font-size: 16px; clip-path: polygon(0 0, 100% 0, 100.0% calc(100% - 5px), 97.1% calc(100% - 3px), 94.1% calc(100% - 8px), 91.2% calc(100% - 14px), 88.2% calc(100% - 1px), 85.3% calc(100% - 1px), 82.4% calc(100% - 11px), 79.4% calc(100% - 1px), 76.5% calc(100% - 5px), 73.5% calc(100% - 11px), 70.6% calc(100% - 1px), 67.6% calc(100% - 11px), 64.7% calc(100% - 3px), 61.8% calc(100% - 1px), 58.8% calc(100% - 1px), 55.9% calc(100% - 8px), 52.9% calc(100% - 8px), 50.0% calc(100% - 1px), 47.1% calc(100% - 3px), 44.1% calc(100% - 1px), 41.2% calc(100% - 11px), 38.2% calc(100% - 8px), 35.3% calc(100% - 1px), 32.4% calc(100% - 11px), 29.4% calc(100% - 1px), 26.5% calc(100% - 3px), 23.5% calc(100% - 14px), 20.6% calc(100% - 14px), 17.6% calc(100% - 11px), 14.7% calc(100% - 1px), 11.8% calc(100% - 11px), 8.8% calc(100% - 11px), 5.9% calc(100% - 8px), 2.9% calc(100% - 1px), 0.0% calc(100% - 3px)); }
 .old b { font: 800 24px/1.2 var(--num); }
-.play { position: absolute; top: 2px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #574849; }
+.controls { position: absolute; top: 2px; right: 8px; display: flex; }
+.play { min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0; font-size: 15px; font-weight: 700; border: 0; background: none; color: #574849; }
 .play .ico { stroke-width: 3; }
+.next span { display: none; }
 .play:hover { color: #211718; }
 .stack { display: grid; }
 .sheet { grid-area: 1 / 1; background: #fff; padding: 14px 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 18px; align-items: center; align-content: start; }
@@ -143,10 +145,13 @@ footer p { display: flex; gap: 10px; align-items: flex-start; }
   .head h2 { font-size: 24px; }
   .head { column-gap: 12px; }
 }
+@media (max-width: 389px) {
+  .old { font-size: 13px; padding: 14px 92px 28px 12px; column-gap: 6px; }
+  .old b { font-size: 18px; }
+  .controls { right: 2px; }
+}
 @media (max-width: 359px) {
   .when b { font-size: 28px; }
-  .old { font-size: 14px; padding-left: 14px; column-gap: 8px; }
-  .old b { font-size: 20px; }
   .ym { gap: 5px; font-size: 14px; }
   .ym b { font-size: 21px; }
   .sheet { padding-inline: 14px; gap: 8px 10px; }
@@ -154,6 +159,9 @@ footer p { display: flex; gap: 10px; align-items: flex-start; }
   .plans li { grid-template-columns: 84px minmax(0, 1fr) 44px; gap: 10px; }
 }
 @media (min-width: 700px) {
+  .next { padding: 0 8px; }
+  .next span { display: inline; }
+  .old { padding-right: 150px; }
   .tl-month { grid-template-columns: 110px minmax(0, 1fr); }
   .tl-month h3 { padding-top: 14px; }
   .tl-month li { grid-template-columns: 90px minmax(0, 1fr) auto; }
