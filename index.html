@@ -10,6 +10,13 @@
     <meta property="og:description" content="2027 的月曆和 2021 一模一樣，把 2021 沒做到的事排進 2027 同一天。" />
     <meta name="theme-color" content="#f8eeec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1e1617" media="(prefers-color-scheme: dark)" />
+    <script>
+      // 畫面出現前先套用上次選的深亮色，避免閃一下
+      try {
+        const t = localStorage.getItem('redo-2021:theme')
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>

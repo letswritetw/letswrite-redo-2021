@@ -15,6 +15,8 @@
   --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --num: 'Archivo', var(--sans);
 }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); overflow-wrap: anywhere; }
@@ -30,6 +32,7 @@ b { font-weight: 800; }
 .sub { font-size: 15px; color: var(--soft); }
 .sun { color: var(--red); }
 .ico { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico.logo { fill: currentColor; stroke: none; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* 表單與按鈕 */
@@ -53,7 +56,18 @@ button { font: inherit; cursor: pointer; }
 .hero .pad :focus-visible { outline-color: #211718; }
 h2[tabindex]:focus { outline: none; }
 .hero-grid { display: grid; gap: 32px; }
-.site { font-weight: 700; margin-bottom: 14px; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: -8px 0 18px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { display: block; }
+.site { font-weight: 700; margin-bottom: 8px; }
+.tools { position: relative; display: flex; margin-right: -12px; }
+.tool { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: var(--ink); }
+.tool:hover { color: var(--red); }
+.theme { margin-left: 9px; }
+.theme::before { content: ''; position: absolute; width: 1px; height: 20px; background: var(--edge); transform: translateX(-27px); }
+.copied { position: absolute; top: 100%; right: 12px; white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--bg); background: var(--ink); border-radius: 4px; padding: 3px 10px; z-index: 5; }
+.copied:empty { display: none; }
 h1 { font-size: clamp(27px, 8.6vw, 38px); }
 .lead { font-size: 18px; max-width: 30em; margin-top: 16px; }
 .write { display: grid; gap: 16px; }
@@ -139,13 +153,19 @@ h1 { font-size: clamp(27px, 8.6vw, 38px); }
 .tl-month .btn { grid-column: 2; justify-self: start; min-height: 44px; padding: 4px 16px; border-width: 1px; font-size: 15px; margin-top: 8px; }
 
 footer { background: var(--foot); color: #fff; font-size: 15px; padding-block: 28px; }
-footer p { display: flex; gap: 10px; align-items: flex-start; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
+footer p { display: flex; gap: 6px 8px; align-items: flex-start; }
+footer a { color: #fff; }
+footer :focus-visible { outline-color: #fff; }
 
 @media (max-width: 480px) {
+  .brand { gap: 6px; font-size: 13px; }
+  .brand img { width: 38px; height: 38px; }
   .head h2 { font-size: 24px; }
   .head { column-gap: 12px; }
 }
 @media (max-width: 389px) {
+  .tools { margin-left: -12px; }
   .old { font-size: 13px; padding: 14px 92px 28px 12px; column-gap: 6px; }
   .old b { font-size: 18px; }
   .controls { right: 2px; }

@@ -4,10 +4,37 @@ import Icon from './Icon.vue'
 import { events2021 } from './data/events2021.js'
 import { to2027, formatZh, calendarsMatch, monthGrid, parseYmd, weekdayOf, WEEKDAYS } from './lib/dates.js'
 import { buildIcs } from './lib/ics.js'
+import { theme, toggleTheme } from './lib/theme.js'
 import { drawShareCard } from './lib/shareCard.js'
 
 const STORAGE_KEY = 'redo-2021:items'
 const SITE_URL = 'letswritetw.github.io/letswrite-redo-2021'
+
+// 分享網站：只用一般連結，不載入任何社群的程式碼
+const HOME_URL = 'https://www.letswrite.tw/'
+const YEAR = new Date().getFullYear()
+const PAGE_URL = `https://${SITE_URL}/`
+const SHARE_TEXT = '2027 的月曆和 2021 一模一樣，把 2021 沒做到的事排進 2027 同一天。'
+const enc = encodeURIComponent
+const socials = [
+  { icon: 'line', name: 'LINE', href: `https://social-plugins.line.me/lineit/share?url=${enc(PAGE_URL)}` },
+  { icon: 'facebook', name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${enc(PAGE_URL)}` },
+  { icon: 'threads', name: 'Threads', href: `https://www.threads.com/intent/post?text=${enc(SHARE_TEXT)}&url=${enc(PAGE_URL)}` },
+]
+
+const copied = ref(false)
+let copiedTimer
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(PAGE_URL)
+  } catch {
+    window.prompt('複製這個網址', PAGE_URL)
+    return
+  }
+  copied.value = true
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (copied.value = false), 2500)
+}
 
 function load() {
   try {
@@ -219,6 +246,17 @@ function clearAll() {
   <header class="hero">
     <div class="wrap hero-grid">
       <div class="intro">
+        <div class="topbar">
+          <a class="brand" :href="HOME_URL" target="_blank" rel="noopener" aria-label="Let's Write 網站 letswrite.tw">
+            <img src="/letswrite-logo.svg" width="44" height="44" alt="" /><span>letswrite.tw</span>
+          </a>
+          <div class="tools" role="group" aria-label="分享與顯示設定">
+            <a v-for="s in socials" :key="s.icon" class="tool" :href="s.href" target="_blank" rel="noopener" :aria-label="`分享到 ${s.name}`" :title="`分享到 ${s.name}`"><Icon :name="s.icon" /></a>
+            <button type="button" class="tool" aria-label="複製網址" title="複製網址" @click="copyLink"><Icon :name="copied ? 'check' : 'link'" /></button>
+            <button type="button" class="tool theme" :aria-label="theme === 'dark' ? '切換成亮色模式' : '切換成深色模式'" :title="theme === 'dark' ? '切換成亮色模式' : '切換成深色模式'" @click="toggleTheme"><Icon :name="theme === 'dark' ? 'sun' : 'moon'" /></button>
+            <span class="copied" role="status">{{ copied ? '已複製網址' : '' }}</span>
+          </div>
+        </div>
         <p class="site">2021 重來計畫</p>
         <h1>2027 的月曆，<br />和 2021 一模一樣。</h1>
         <p class="lead">2021 被疫情卡住的那些事，2027 可以在同一天、同一個星期幾，重新來過。</p>
@@ -388,6 +426,9 @@ function clearAll() {
   </main>
 
   <footer>
-    <p class="wrap"><Icon name="lock" /><span>你寫的內容只存在這台裝置的瀏覽器（localStorage），不會傳到任何伺服器。</span></p>
+    <div class="wrap">
+      <p><Icon name="lock" /><span>你寫的內容只存在這台裝置的瀏覽器（localStorage），不會傳到任何伺服器。</span></p>
+      <p>© {{ YEAR }} <a :href="HOME_URL" target="_blank" rel="noopener">Let's Write</a></p>
+    </div>
   </footer>
 </template>
