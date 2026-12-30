@@ -158,6 +158,10 @@ footer p { display: flex; gap: 6px 8px; align-items: flex-start; }
 footer a { color: #fff; }
 footer :focus-visible { outline-color: #fff; }
 
+/* GTM 插入的連結，行內寫死 color: #424242，要用 !important 才蓋得過 */
+.js-append-links a { color: var(--soft) !important; }
+.js-append-links a:hover, .js-append-links a:focus-visible { color: var(--ink) !important; }
+
 @media (max-width: 480px) {
   .brand { gap: 6px; font-size: 13px; }
   .brand img { width: 38px; height: 38px; }
