@@ -2,6 +2,20 @@
 // solemn：有人罹難的事件，日曆輪播到時用黑色，不用新年的紅色。
 export const events2021 = [
   {
+    date: '2021-01-01',
+    title: '萊豬開放進口',
+    text: '元旦新制上路，開放含萊劑的美國豬肉進口，業者須標示肉品原產地；基本工資月薪同日調漲為 24,000 元。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/506147',
+  },
+  {
+    date: '2021-02-26',
+    title: '中國宣布暫停進口台灣鳳梨',
+    text: '中國海關總署公告 3 月 1 日起暫停進口。前一年台灣鳳梨約 9 成出口產值來自中國。',
+    source: '中央社',
+    url: 'https://www.cna.com.tw/news/acn/202102260134.aspx',
+  },
+  {
     date: '2021-03-17',
     title: '鮭魚之亂',
     text: '壽司郎 3 月 17、18 日兩天推出姓名有「鮭魚」可免費用餐的活動，引發改名風潮。',
@@ -38,6 +52,13 @@ export const events2021 = [
     url: 'https://mohw.gov.tw/cp-16-60820-1.html',
   },
   {
+    date: '2021-06-04',
+    title: '日本捐贈疫苗抵台',
+    text: '台灣仍在三級警戒，日本政府捐贈的 124 萬劑 AZ 疫苗在大雨中運抵桃園機場。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/529353',
+  },
+  {
     date: '2021-07-27',
     title: '全國降為二級警戒',
     text: '全國疫情警戒從這天起降為二級，社區管制措施陸續鬆綁。',
@@ -59,12 +80,33 @@ export const events2021 = [
     url: 'https://news.pts.org.tw/article/537923',
   },
   {
+    date: '2021-08-23',
+    title: '國產高端疫苗開打',
+    text: '國產高端疫苗首度開放接種，總統蔡英文當天上午到台大醫院接種站施打。',
+    source: '中央社',
+    url: 'https://www.cna.com.tw/news/firstnews/202108230069.aspx',
+  },
+  {
+    date: '2021-09-02',
+    title: '首批 BNT 疫苗抵台',
+    text: '台積電、鴻海、永齡基金會與慈濟共同捐贈 1,500 萬劑，首批 93 萬劑上午抵達桃園機場。',
+    source: '衛生福利部',
+    url: 'https://mohw.gov.tw/cp-16-63017-1.html',
+  },
+  {
     date: '2021-10-14',
     title: '高雄城中城大火',
     solemn: true,
     text: '高雄城中城大樓凌晨發生大火，46 人罹難。',
     source: '公視新聞網',
     url: 'https://news.pts.org.tw/article/549565',
+  },
+  {
+    date: '2021-11-27',
+    title: '第 58 屆金馬獎',
+    text: '《瀑布》拿下最佳劇情片、女主角等 4 獎，張震以《緝魂》首度獲得影帝。',
+    source: '公視新聞網',
+    url: 'https://news.pts.org.tw/article/556036',
   },
   {
     date: '2021-12-18',
