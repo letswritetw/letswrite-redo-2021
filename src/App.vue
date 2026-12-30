@@ -253,7 +253,8 @@ function clearAll() {
           <Transition name="tear">
             <div :key="pageKey" class="sheet" :class="{ solemn }">
               <div class="today">
-                <p class="ym"><b>2027</b><span v-if="picked">{{ picked.m }} 月</span></p>
+                <!-- 不寫年份：紙上有 2021 大事，標 2027 會被誤會成那年發生的事 -->
+                <p class="ym"><template v-if="picked"><b>{{ picked.m }}</b>月</template></p>
                 <p v-if="picked" class="num">{{ picked.d }}</p>
                 <p v-else class="num blank">選一天</p>
                 <p v-if="picked" class="week">{{ picked.week }}</p>
