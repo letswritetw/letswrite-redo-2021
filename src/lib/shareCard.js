@@ -31,7 +31,7 @@ export function drawShareCard(canvas, { name, items, siteUrl }) {
   ctx.fillStyle = g
   ctx.fillRect(0, 0, W, H)
 
-  // 裝飾：2021 → 2027
+  // 裝飾：背景大字 2027
   ctx.fillStyle = 'rgba(255,255,255,0.06)'
   ctx.font = `900 300px ${font}`
   ctx.fillText('2027', 60, H - 60)

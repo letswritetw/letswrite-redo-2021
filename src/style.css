@@ -43,7 +43,7 @@ button.link { border: none; background: none; color: var(--muted); padding: 4px 
 .mapping { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
 .map-text { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
 .map-text .from { color: var(--muted); }
-.map-text .arrow { color: var(--gold); }
+.map-text .arrow { color: var(--gold); width: 32px; height: 16px; flex: none; }
 .map-text .to { color: var(--accent); }
 .mini-cal { margin-top: 12px; max-width: 320px; }
 .mini-title { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
@@ -76,3 +76,4 @@ footer { margin-top: 28px; text-align: center; font-size: 14px; }
   .form.inline { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; }
 }
+.ico { width: 1.2em; height: 1.2em; vertical-align: -0.25em; margin-right: 6px; }

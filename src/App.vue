@@ -6,7 +6,7 @@ import { buildIcs } from './lib/ics.js'
 import { drawShareCard } from './lib/shareCard.js'
 
 const STORAGE_KEY = 'redo-2021:items'
-const SITE_URL = 'letswritetw.github.io/redo-2021'
+const SITE_URL = 'letswritetw.github.io/letswrite-redo-2021'
 
 function load() {
   try {
@@ -122,7 +122,7 @@ function clearAll() {
       2021 被疫情卡住的那些事，2027 可以在同一天、同一個星期幾，重新來過。寫下你的新機會，排進 2027 的行事曆。
     </p>
     <p class="check" :class="{ ok: verified }">
-      <span v-if="verified">✓ 已逐日驗證：2021 和 2027 都是平年、1 月 1 日都是星期五，365 天的星期全部相同。</span>
+      <span v-if="verified"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>已逐日驗證：2021 和 2027 都是平年、1 月 1 日都是星期五，365 天的星期全部相同。</span>
       <span v-else>月曆驗證失敗</span>
     </p>
   </header>
@@ -149,7 +149,7 @@ function clearAll() {
       <div v-if="form.date2021" class="mapping">
         <div class="map-text">
           <span class="from">{{ formatZh(form.date2021) }}</span>
-          <span class="arrow">→</span>
+          <svg class="arrow" viewBox="0 0 32 16" aria-hidden="true"><path d="M2 8h26M21 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="to">{{ formatZh(previewDate2027) }}</span>
         </div>
         <div class="mini-cal" aria-hidden="true">
@@ -225,7 +225,7 @@ function clearAll() {
   </main>
 
   <footer>
-    <p>🔒 你寫的內容只存在這台裝置的瀏覽器（localStorage），不會傳到任何伺服器。</p>
+    <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="var(--bg)"/></svg>你寫的內容只存在這台裝置的瀏覽器（localStorage），不會傳到任何伺服器。</p>
     <p class="muted small">日期只對應國曆（新曆），不含農曆和放假資訊。</p>
   </footer>
 </template>
