@@ -153,8 +153,8 @@ h1 { font-size: clamp(27px, 8.6vw, 38px); }
 .tl-month .btn { grid-column: 2; justify-self: start; min-height: 44px; padding: 4px 16px; border-width: 1px; font-size: 15px; margin-top: 8px; }
 
 footer { background: var(--foot); color: #fff; font-size: 15px; padding-block: 28px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
-footer p { display: flex; gap: 6px 8px; align-items: flex-start; }
+footer p { text-align: center; text-wrap: balance; }
+footer svg { display: inline-block; margin: 0 8px 0 0; vertical-align: calc(-0.2em - 1px); }
 
 /* GTM 插入的連結，行內寫死 color: #424242，要用 !important 才蓋得過 */
 .js-append-links a { color: var(--soft) !important; }
