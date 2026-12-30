@@ -89,8 +89,10 @@ const grid = computed(() => {
   return [...cells, ...Array(42 - cells.length).fill(null)]
 })
 
+// 每次翻頁，表單的日期也跟著換；一點進表單就會停止輪播（followForm），不會改到正在填的日期
 function nextEvent() {
   eventIndex.value = (eventIndex.value + 1) % events2021.length
+  form.value.date2021 = events2021[eventIndex.value].date
 }
 // 手動翻頁：不改變播放或暫停的狀態，只重新計時
 function skipToNext() {
