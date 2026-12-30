@@ -12,7 +12,6 @@ const SITE_URL = 'letswritetw.github.io/letswrite-redo-2021'
 
 // 分享網站：只用一般連結，不載入任何社群的程式碼
 const HOME_URL = 'https://www.letswrite.tw/'
-const YEAR = new Date().getFullYear()
 const PAGE_URL = `https://${SITE_URL}/`
 const SHARE_TEXT = '2027 的月曆和 2021 一模一樣，把 2021 沒做到的事排進 2027 同一天。'
 const enc = encodeURIComponent
@@ -428,7 +427,6 @@ function clearAll() {
   <footer>
     <div class="wrap">
       <p><Icon name="lock" /><span>你寫的內容只存在這台裝置的瀏覽器（localStorage），不會傳到任何伺服器。</span></p>
-      <p>© {{ YEAR }} <a :href="HOME_URL" target="_blank" rel="noopener">Let's Write</a></p>
     </div>
   </footer>
 </template>

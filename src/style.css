@@ -155,8 +155,6 @@ h1 { font-size: clamp(27px, 8.6vw, 38px); }
 footer { background: var(--foot); color: #fff; font-size: 15px; padding-block: 28px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
 footer p { display: flex; gap: 6px 8px; align-items: flex-start; }
-footer a { color: #fff; }
-footer :focus-visible { outline-color: #fff; }
 
 /* GTM 插入的連結，行內寫死 color: #424242，要用 !important 才蓋得過 */
 .js-append-links a { color: var(--soft) !important; }
